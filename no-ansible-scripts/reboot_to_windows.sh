@@ -14,7 +14,7 @@ fi
 for i in "$@"; do
     echo "=== Configurando reinicio a Windows en $i ==="
 
-    ssh -o ConnectTimeout=6 -o BatchMode=yes root@"$i" '
+    ssh -o ConnectTimeout=2 -o BatchMode=yes root@"$i" '
         # 1. Obtener la salida de efibootmgr
         efiob_output=$(efibootmgr)
 
