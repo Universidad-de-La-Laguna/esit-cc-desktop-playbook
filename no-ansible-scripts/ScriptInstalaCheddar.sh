@@ -12,9 +12,30 @@ set -u
 
 PARALELO=6
 SSH_TIMEOUT=6
-
 BASE_DIR="$(cd "$(dirname "$0")" && pwd)"
+
 ARCHIVE="$BASE_DIR/resources/Cheddar-3.3-Linux-bin.tar.gz"
+PACKAGE_URL="https://10.6.9.231/ftp/packages/Cheddar-3.3.1-Linux-bin.tar.gz"
+
+echo "Descargando Cheddar desde el repositorio interno..."
+
+mkdir -p "$BASE_DIR/resources"
+
+if ! curl -k -f -L --remove-on-error \
+    "$PACKAGE_URL" \
+    -o "$ARCHIVE"; then
+
+    echo "ERROR: No se pudo descargar Cheddar."
+    exit 1
+fi
+
+if ! tar -tzf "$ARCHIVE" >/dev/null 2>&1; then
+    echo "ERROR: El archivo descargado no es un TAR.GZ valido."
+    rm -f "$ARCHIVE"
+    exit 1
+fi
+
+echo "Descarga completada correctamente."
 
 LOG_DIR="$BASE_DIR/logs-cheddar"
 mkdir -p "$LOG_DIR"
